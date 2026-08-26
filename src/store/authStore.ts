@@ -1,23 +1,18 @@
 import type { LoginResponse } from "@/components/auth/type";
-import { Role } from "@/constants/Role";
 import { Store } from "@tanstack/store";
 import { toast } from "sonner";
 
 
 //initial shape of authentication state (no tokens, empty user, not verified)
 const initialStorage:LoginResponse ={
-    isVerified:false,
-    data:{
-        tokens:{
-            access_token: '',
-            refresh_token: '',
-        },
-        user:{
-            id: '',
-            email:'',
-            role: Role.TENANT,
-            active: true,
-        }
+    isVerified: false,
+    data: {
+        accessToken: '',
+        refreshToken: '',
+    },
+    user: {
+        id: '',
+        email: '',
     }
 }
 
@@ -27,15 +22,11 @@ export const authStore = new Store<LoginResponse>(initialStorage)
 export const authActions = {
     //saveUser accepts a LoginResponse (presumably from the server after login).
     saveUser: (data:LoginResponse) => {
-        if (!data.data.user.active){
-            toast.error("Your account has been blocked.")
-            return
-        }
-
         //Creates a payload with isVerified: true and stores it both in the in-memory authStore and in localStorage under 'auth'.
         const payload: LoginResponse = {
             isVerified:true,
             data: data.data,
+            user: data.user
         }
 
         authStore.setState(payload)
@@ -58,10 +49,8 @@ export const authActions = {
 
            // This checks whether the data is valid.If any critical part is missing, it’s treated as invalid.
             if(
-                !jsonData.data?.user?.role ||
-                !jsonData.data?.tokens?.access_token ||
-                !jsonData.data?.tokens?.refresh_token ||
-                jsonData.data?.user?.active === false
+                !jsonData.data?.accessToken ||
+                !jsonData.data?.refreshToken
             ){
                 throw new Error('Invalid user data')
             }
@@ -72,14 +61,7 @@ export const authActions = {
             console.error('Failed to initialize user:', err)
             toast.error('No existing user')
             localStorage.removeItem('auth')
-            authStore.setState({
-                isVerified: false,
-                data:{
-                    tokens: { access_token: '', refresh_token: '' },
-                    user: { id: '', email: '', role: Role.TENANT, active: true},
-                },
-            })
+            authStore.setState(initialStorage)
         }
     }
 }
-

@@ -1,11 +1,11 @@
 import { authStore } from "@/store/authStore";
 
-const url = 'http://localhost:5001';
+const url = 'https://portfolio-backend-um0f.onrender.com';
 
 export const getNewToken = async() => {
     //Reads two values from your authStore
-    const refreshToken = authStore.state.data.tokens.refresh_token
-    const id = authStore.state.data.user.id
+    const refreshToken = authStore.state.data.refreshToken
+    const id = authStore.state.user.id
     if(!refreshToken || !id){
         throw new Error('something is missing')
     }

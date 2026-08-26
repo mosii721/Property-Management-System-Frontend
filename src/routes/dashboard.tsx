@@ -22,7 +22,7 @@ export const Route = createFileRoute('/dashboard')({
 function RouteComponent() {
    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex flex-col h-screen">
       <Header isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
       <main
         className={`flex-1 transition-all duration-300 ${

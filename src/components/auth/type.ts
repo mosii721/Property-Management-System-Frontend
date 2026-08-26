@@ -1,4 +1,3 @@
-import type { Role } from "@/constants/Role";
 
 
 export interface LoginType {
@@ -6,18 +5,17 @@ export interface LoginType {
     password:string;
 }
 
-export interface LoginResponse{
-    isVerified:boolean;
-    data:{
-    tokens:{
-        access_token:string;
-        refresh_token:string;
-    }
-    user:{
-        id:string;
-        email:string;
-        role:Role;
-        active:boolean;
-    }
+export interface LoginResponse {
+  isVerified: boolean;
+
+  data: {
+    accessToken: string;
+    refreshToken: string;
+  };
+
+  user: {
+    id: string;
+    email: string;
+  };
 }
-}
+

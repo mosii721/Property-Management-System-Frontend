@@ -9,27 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YRouteImport } from './routes/y'
 import { Route as ResetPasswordRouteImport } from './routes/resetPassword'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgotPassword'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as EducationRouteImport } from './routes/education'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardTenantIndexRouteImport } from './routes/dashboard/tenant/index'
-import { Route as DashboardLandlordIndexRouteImport } from './routes/dashboard/landlord/index'
-import { Route as DashboardAdminIndexRouteImport } from './routes/dashboard/admin/index'
-import { Route as DashboardLandlordTenantRouteImport } from './routes/dashboard/landlord/tenant'
-import { Route as DashboardAdminUnitsRouteImport } from './routes/dashboard/admin/units'
-import { Route as DashboardAdminTenantRouteImport } from './routes/dashboard/admin/tenant'
-import { Route as DashboardAdminPropertiesRouteImport } from './routes/dashboard/admin/properties'
-import { Route as DashboardAdminLandlordRouteImport } from './routes/dashboard/admin/landlord'
-import { Route as DashboardAdminAdminRouteImport } from './routes/dashboard/admin/admin'
-import { Route as DashboardAdminAddLandlordRouteImport } from './routes/dashboard/admin/addLandlord'
-import { Route as DashboardAdminAddAdminRouteImport } from './routes/dashboard/admin/addAdmin'
+import { Route as DashboardSkillsRouteImport } from './routes/dashboard/skills'
+import { Route as DashboardProjectsRouteImport } from './routes/dashboard/projects'
+import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
+import { Route as DashboardExperienceRouteImport } from './routes/dashboard/experience'
+import { Route as DashboardEducationRouteImport } from './routes/dashboard/education'
+import { Route as DashboardContactMessageRouteImport } from './routes/dashboard/contactMessage'
+import { Route as DashboardCertificationsRouteImport } from './routes/dashboard/certifications'
 
+const YRoute = YRouteImport.update({
+  id: '/y',
+  path: '/y',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/resetPassword',
   path: '/resetPassword',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -42,9 +53,24 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgotPassword',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -57,195 +83,198 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardTenantIndexRoute = DashboardTenantIndexRouteImport.update({
-  id: '/tenant/',
-  path: '/tenant/',
+const DashboardSkillsRoute = DashboardSkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardLandlordIndexRoute = DashboardLandlordIndexRouteImport.update({
-  id: '/landlord/',
-  path: '/landlord/',
+const DashboardProjectsRoute = DashboardProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAdminIndexRoute = DashboardAdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardLandlordTenantRoute = DashboardLandlordTenantRouteImport.update({
-  id: '/landlord/tenant',
-  path: '/landlord/tenant',
+const DashboardExperienceRoute = DashboardExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAdminUnitsRoute = DashboardAdminUnitsRouteImport.update({
-  id: '/admin/units',
-  path: '/admin/units',
+const DashboardEducationRoute = DashboardEducationRouteImport.update({
+  id: '/education',
+  path: '/education',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAdminTenantRoute = DashboardAdminTenantRouteImport.update({
-  id: '/admin/tenant',
-  path: '/admin/tenant',
+const DashboardContactMessageRoute = DashboardContactMessageRouteImport.update({
+  id: '/contactMessage',
+  path: '/contactMessage',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAdminPropertiesRoute =
-  DashboardAdminPropertiesRouteImport.update({
-    id: '/admin/properties',
-    path: '/admin/properties',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardAdminLandlordRoute = DashboardAdminLandlordRouteImport.update({
-  id: '/admin/landlord',
-  path: '/admin/landlord',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAdminAdminRoute = DashboardAdminAdminRouteImport.update({
-  id: '/admin/admin',
-  path: '/admin/admin',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAdminAddLandlordRoute =
-  DashboardAdminAddLandlordRouteImport.update({
-    id: '/admin/addLandlord',
-    path: '/admin/addLandlord',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardAdminAddAdminRoute = DashboardAdminAddAdminRouteImport.update({
-  id: '/admin/addAdmin',
-  path: '/admin/addAdmin',
+const DashboardCertificationsRoute = DashboardCertificationsRouteImport.update({
+  id: '/certifications',
+  path: '/certifications',
   getParentRoute: () => DashboardRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRouteWithChildren
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
   '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/projects': typeof ProjectsRoute
   '/resetPassword': typeof ResetPasswordRoute
+  '/y': typeof YRoute
+  '/dashboard/certifications': typeof DashboardCertificationsRoute
+  '/dashboard/contactMessage': typeof DashboardContactMessageRoute
+  '/dashboard/education': typeof DashboardEducationRoute
+  '/dashboard/experience': typeof DashboardExperienceRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/skills': typeof DashboardSkillsRoute
   '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/admin/addAdmin': typeof DashboardAdminAddAdminRoute
-  '/dashboard/admin/addLandlord': typeof DashboardAdminAddLandlordRoute
-  '/dashboard/admin/admin': typeof DashboardAdminAdminRoute
-  '/dashboard/admin/landlord': typeof DashboardAdminLandlordRoute
-  '/dashboard/admin/properties': typeof DashboardAdminPropertiesRoute
-  '/dashboard/admin/tenant': typeof DashboardAdminTenantRoute
-  '/dashboard/admin/units': typeof DashboardAdminUnitsRoute
-  '/dashboard/landlord/tenant': typeof DashboardLandlordTenantRoute
-  '/dashboard/admin': typeof DashboardAdminIndexRoute
-  '/dashboard/landlord': typeof DashboardLandlordIndexRoute
-  '/dashboard/tenant': typeof DashboardTenantIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
   '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/projects': typeof ProjectsRoute
   '/resetPassword': typeof ResetPasswordRoute
+  '/y': typeof YRoute
+  '/dashboard/certifications': typeof DashboardCertificationsRoute
+  '/dashboard/contactMessage': typeof DashboardContactMessageRoute
+  '/dashboard/education': typeof DashboardEducationRoute
+  '/dashboard/experience': typeof DashboardExperienceRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/skills': typeof DashboardSkillsRoute
   '/dashboard': typeof DashboardIndexRoute
-  '/dashboard/admin/addAdmin': typeof DashboardAdminAddAdminRoute
-  '/dashboard/admin/addLandlord': typeof DashboardAdminAddLandlordRoute
-  '/dashboard/admin/admin': typeof DashboardAdminAdminRoute
-  '/dashboard/admin/landlord': typeof DashboardAdminLandlordRoute
-  '/dashboard/admin/properties': typeof DashboardAdminPropertiesRoute
-  '/dashboard/admin/tenant': typeof DashboardAdminTenantRoute
-  '/dashboard/admin/units': typeof DashboardAdminUnitsRoute
-  '/dashboard/landlord/tenant': typeof DashboardLandlordTenantRoute
-  '/dashboard/admin': typeof DashboardAdminIndexRoute
-  '/dashboard/landlord': typeof DashboardLandlordIndexRoute
-  '/dashboard/tenant': typeof DashboardTenantIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRouteWithChildren
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
   '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/projects': typeof ProjectsRoute
   '/resetPassword': typeof ResetPasswordRoute
+  '/y': typeof YRoute
+  '/dashboard/certifications': typeof DashboardCertificationsRoute
+  '/dashboard/contactMessage': typeof DashboardContactMessageRoute
+  '/dashboard/education': typeof DashboardEducationRoute
+  '/dashboard/experience': typeof DashboardExperienceRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/skills': typeof DashboardSkillsRoute
   '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/admin/addAdmin': typeof DashboardAdminAddAdminRoute
-  '/dashboard/admin/addLandlord': typeof DashboardAdminAddLandlordRoute
-  '/dashboard/admin/admin': typeof DashboardAdminAdminRoute
-  '/dashboard/admin/landlord': typeof DashboardAdminLandlordRoute
-  '/dashboard/admin/properties': typeof DashboardAdminPropertiesRoute
-  '/dashboard/admin/tenant': typeof DashboardAdminTenantRoute
-  '/dashboard/admin/units': typeof DashboardAdminUnitsRoute
-  '/dashboard/landlord/tenant': typeof DashboardLandlordTenantRoute
-  '/dashboard/admin/': typeof DashboardAdminIndexRoute
-  '/dashboard/landlord/': typeof DashboardLandlordIndexRoute
-  '/dashboard/tenant/': typeof DashboardTenantIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/dashboard'
+    | '/education'
+    | '/experience'
     | '/forgotPassword'
     | '/login'
+    | '/projects'
     | '/resetPassword'
+    | '/y'
+    | '/dashboard/certifications'
+    | '/dashboard/contactMessage'
+    | '/dashboard/education'
+    | '/dashboard/experience'
+    | '/dashboard/profile'
+    | '/dashboard/projects'
+    | '/dashboard/skills'
     | '/dashboard/'
-    | '/dashboard/admin/addAdmin'
-    | '/dashboard/admin/addLandlord'
-    | '/dashboard/admin/admin'
-    | '/dashboard/admin/landlord'
-    | '/dashboard/admin/properties'
-    | '/dashboard/admin/tenant'
-    | '/dashboard/admin/units'
-    | '/dashboard/landlord/tenant'
-    | '/dashboard/admin'
-    | '/dashboard/landlord'
-    | '/dashboard/tenant'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/education'
+    | '/experience'
     | '/forgotPassword'
     | '/login'
+    | '/projects'
     | '/resetPassword'
+    | '/y'
+    | '/dashboard/certifications'
+    | '/dashboard/contactMessage'
+    | '/dashboard/education'
+    | '/dashboard/experience'
+    | '/dashboard/profile'
+    | '/dashboard/projects'
+    | '/dashboard/skills'
     | '/dashboard'
-    | '/dashboard/admin/addAdmin'
-    | '/dashboard/admin/addLandlord'
-    | '/dashboard/admin/admin'
-    | '/dashboard/admin/landlord'
-    | '/dashboard/admin/properties'
-    | '/dashboard/admin/tenant'
-    | '/dashboard/admin/units'
-    | '/dashboard/landlord/tenant'
-    | '/dashboard/admin'
-    | '/dashboard/landlord'
-    | '/dashboard/tenant'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/dashboard'
+    | '/education'
+    | '/experience'
     | '/forgotPassword'
     | '/login'
+    | '/projects'
     | '/resetPassword'
+    | '/y'
+    | '/dashboard/certifications'
+    | '/dashboard/contactMessage'
+    | '/dashboard/education'
+    | '/dashboard/experience'
+    | '/dashboard/profile'
+    | '/dashboard/projects'
+    | '/dashboard/skills'
     | '/dashboard/'
-    | '/dashboard/admin/addAdmin'
-    | '/dashboard/admin/addLandlord'
-    | '/dashboard/admin/admin'
-    | '/dashboard/admin/landlord'
-    | '/dashboard/admin/properties'
-    | '/dashboard/admin/tenant'
-    | '/dashboard/admin/units'
-    | '/dashboard/landlord/tenant'
-    | '/dashboard/admin/'
-    | '/dashboard/landlord/'
-    | '/dashboard/tenant/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   DashboardRoute: typeof DashboardRouteWithChildren
+  EducationRoute: typeof EducationRoute
+  ExperienceRoute: typeof ExperienceRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  ProjectsRoute: typeof ProjectsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  YRoute: typeof YRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/y': {
+      id: '/y'
+      path: '/y'
+      fullPath: '/y'
+      preLoaderRoute: typeof YRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resetPassword': {
       id: '/resetPassword'
       path: '/resetPassword'
       fullPath: '/resetPassword'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -262,11 +291,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -283,114 +333,78 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/tenant/': {
-      id: '/dashboard/tenant/'
-      path: '/tenant'
-      fullPath: '/dashboard/tenant'
-      preLoaderRoute: typeof DashboardTenantIndexRouteImport
+    '/dashboard/skills': {
+      id: '/dashboard/skills'
+      path: '/skills'
+      fullPath: '/dashboard/skills'
+      preLoaderRoute: typeof DashboardSkillsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/landlord/': {
-      id: '/dashboard/landlord/'
-      path: '/landlord'
-      fullPath: '/dashboard/landlord'
-      preLoaderRoute: typeof DashboardLandlordIndexRouteImport
+    '/dashboard/projects': {
+      id: '/dashboard/projects'
+      path: '/projects'
+      fullPath: '/dashboard/projects'
+      preLoaderRoute: typeof DashboardProjectsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/admin/': {
-      id: '/dashboard/admin/'
-      path: '/admin'
-      fullPath: '/dashboard/admin'
-      preLoaderRoute: typeof DashboardAdminIndexRouteImport
+    '/dashboard/profile': {
+      id: '/dashboard/profile'
+      path: '/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/landlord/tenant': {
-      id: '/dashboard/landlord/tenant'
-      path: '/landlord/tenant'
-      fullPath: '/dashboard/landlord/tenant'
-      preLoaderRoute: typeof DashboardLandlordTenantRouteImport
+    '/dashboard/experience': {
+      id: '/dashboard/experience'
+      path: '/experience'
+      fullPath: '/dashboard/experience'
+      preLoaderRoute: typeof DashboardExperienceRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/admin/units': {
-      id: '/dashboard/admin/units'
-      path: '/admin/units'
-      fullPath: '/dashboard/admin/units'
-      preLoaderRoute: typeof DashboardAdminUnitsRouteImport
+    '/dashboard/education': {
+      id: '/dashboard/education'
+      path: '/education'
+      fullPath: '/dashboard/education'
+      preLoaderRoute: typeof DashboardEducationRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/admin/tenant': {
-      id: '/dashboard/admin/tenant'
-      path: '/admin/tenant'
-      fullPath: '/dashboard/admin/tenant'
-      preLoaderRoute: typeof DashboardAdminTenantRouteImport
+    '/dashboard/contactMessage': {
+      id: '/dashboard/contactMessage'
+      path: '/contactMessage'
+      fullPath: '/dashboard/contactMessage'
+      preLoaderRoute: typeof DashboardContactMessageRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/admin/properties': {
-      id: '/dashboard/admin/properties'
-      path: '/admin/properties'
-      fullPath: '/dashboard/admin/properties'
-      preLoaderRoute: typeof DashboardAdminPropertiesRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/admin/landlord': {
-      id: '/dashboard/admin/landlord'
-      path: '/admin/landlord'
-      fullPath: '/dashboard/admin/landlord'
-      preLoaderRoute: typeof DashboardAdminLandlordRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/admin/admin': {
-      id: '/dashboard/admin/admin'
-      path: '/admin/admin'
-      fullPath: '/dashboard/admin/admin'
-      preLoaderRoute: typeof DashboardAdminAdminRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/admin/addLandlord': {
-      id: '/dashboard/admin/addLandlord'
-      path: '/admin/addLandlord'
-      fullPath: '/dashboard/admin/addLandlord'
-      preLoaderRoute: typeof DashboardAdminAddLandlordRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/admin/addAdmin': {
-      id: '/dashboard/admin/addAdmin'
-      path: '/admin/addAdmin'
-      fullPath: '/dashboard/admin/addAdmin'
-      preLoaderRoute: typeof DashboardAdminAddAdminRouteImport
+    '/dashboard/certifications': {
+      id: '/dashboard/certifications'
+      path: '/certifications'
+      fullPath: '/dashboard/certifications'
+      preLoaderRoute: typeof DashboardCertificationsRouteImport
       parentRoute: typeof DashboardRoute
     }
   }
 }
 
 interface DashboardRouteChildren {
+  DashboardCertificationsRoute: typeof DashboardCertificationsRoute
+  DashboardContactMessageRoute: typeof DashboardContactMessageRoute
+  DashboardEducationRoute: typeof DashboardEducationRoute
+  DashboardExperienceRoute: typeof DashboardExperienceRoute
+  DashboardProfileRoute: typeof DashboardProfileRoute
+  DashboardProjectsRoute: typeof DashboardProjectsRoute
+  DashboardSkillsRoute: typeof DashboardSkillsRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
-  DashboardAdminAddAdminRoute: typeof DashboardAdminAddAdminRoute
-  DashboardAdminAddLandlordRoute: typeof DashboardAdminAddLandlordRoute
-  DashboardAdminAdminRoute: typeof DashboardAdminAdminRoute
-  DashboardAdminLandlordRoute: typeof DashboardAdminLandlordRoute
-  DashboardAdminPropertiesRoute: typeof DashboardAdminPropertiesRoute
-  DashboardAdminTenantRoute: typeof DashboardAdminTenantRoute
-  DashboardAdminUnitsRoute: typeof DashboardAdminUnitsRoute
-  DashboardLandlordTenantRoute: typeof DashboardLandlordTenantRoute
-  DashboardAdminIndexRoute: typeof DashboardAdminIndexRoute
-  DashboardLandlordIndexRoute: typeof DashboardLandlordIndexRoute
-  DashboardTenantIndexRoute: typeof DashboardTenantIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardCertificationsRoute: DashboardCertificationsRoute,
+  DashboardContactMessageRoute: DashboardContactMessageRoute,
+  DashboardEducationRoute: DashboardEducationRoute,
+  DashboardExperienceRoute: DashboardExperienceRoute,
+  DashboardProfileRoute: DashboardProfileRoute,
+  DashboardProjectsRoute: DashboardProjectsRoute,
+  DashboardSkillsRoute: DashboardSkillsRoute,
   DashboardIndexRoute: DashboardIndexRoute,
-  DashboardAdminAddAdminRoute: DashboardAdminAddAdminRoute,
-  DashboardAdminAddLandlordRoute: DashboardAdminAddLandlordRoute,
-  DashboardAdminAdminRoute: DashboardAdminAdminRoute,
-  DashboardAdminLandlordRoute: DashboardAdminLandlordRoute,
-  DashboardAdminPropertiesRoute: DashboardAdminPropertiesRoute,
-  DashboardAdminTenantRoute: DashboardAdminTenantRoute,
-  DashboardAdminUnitsRoute: DashboardAdminUnitsRoute,
-  DashboardLandlordTenantRoute: DashboardLandlordTenantRoute,
-  DashboardAdminIndexRoute: DashboardAdminIndexRoute,
-  DashboardLandlordIndexRoute: DashboardLandlordIndexRoute,
-  DashboardTenantIndexRoute: DashboardTenantIndexRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
@@ -399,10 +413,15 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   DashboardRoute: DashboardRouteWithChildren,
+  EducationRoute: EducationRoute,
+  ExperienceRoute: ExperienceRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  ProjectsRoute: ProjectsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  YRoute: YRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

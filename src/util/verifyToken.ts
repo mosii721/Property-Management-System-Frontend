@@ -18,16 +18,16 @@ const checkTokenExpired = (token:string) => {
 }
 
 export const verifyToken = async() => {
-    const tokens = authStore.state.data.tokens
-    if(!tokens.access_token || !tokens.refresh_token){
+    const tokens = authStore.state.data
+    if(!tokens.accessToken || !tokens.refreshToken){
         authActions.deleteUser()
         return null
     }
 
-    const isTokenExpired = checkTokenExpired(tokens.access_token)
+    const isTokenExpired = checkTokenExpired(tokens.accessToken)
     if(!isTokenExpired){
         console.log('token expired',isTokenExpired)
-        return tokens.access_token
+        return tokens.accessToken
     }
 
     try{
@@ -35,7 +35,7 @@ export const verifyToken = async() => {
         const newToken = await getNewToken()
         console.log('new access token',newToken)
         // assign again to the store the new token
-        authStore.state.data.tokens.access_token = newToken
+        authStore.state.data.accessToken = newToken
         return newToken
     }catch (error) {
     authActions.deleteUser()
